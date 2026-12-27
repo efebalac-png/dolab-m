@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dolabım AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf9f4;--card:#fff;--soft:#f1ece2;--ink:#14241e;--mut:#6d766f;--acc:#065f46;--on:#fff;--sage:#a7c4a0;--pink:#f4a6b8;--line:#e8e2d6}
+[data-t=dark]{--bg:#0f1b17;--card:#162620;--soft:#1d3029;--ink:#f4f0e6;--mut:#a3b0a9;--acc:#a7c4a0;--on:#0f1b17;--line:#2b3f37;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif;padding-left:232px}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,serif;font-weight:500;line-height:1.1;margin:0 0 12px}h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:24px}h2{font-size:2rem;margin-top:48px}h3{font-size:1.45rem}
+main{max-width:1120px;margin:auto;padding:40px 36px 80px}
+nav{position:fixed;inset:0 auto 0 0;width:232px;padding:28px 16px;background:var(--soft);display:flex;flex-direction:column;gap:2px;overflow:auto;z-index:3}
+nav b{font:600 1.7rem "Cormorant Garamond",serif;padding:0 14px 24px}nav button{display:flex;gap:12px;align-items:center;background:none;text-align:left;padding:11px 14px}nav .p{background:var(--acc);color:var(--on)}nav svg{width:20px;height:20px;flex:none}nav .more{display:none}
+button,input,select{font:inherit;color:inherit;background:var(--soft);border:1px solid transparent;border-radius:99px;padding:10px 18px;max-width:100%;min-width:0}
+input,select{border-radius:12px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:var(--sage)}:focus-visible{outline:2px solid var(--pink);outline-offset:2px}.p{background:var(--acc);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}label{display:grid;gap:4px;font-size:13px;color:var(--mut)}small{color:var(--mut)}
+.grid{display:grid;gap:28px 18px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.c{min-width:0}p.c{background:var(--soft);padding:12px 18px}fieldset.c{border:0;border-top:1px solid var(--line);padding:16px 0;margin:0}legend{font:500 1.4rem "Cormorant Garamond",serif}
+.ph{position:relative;background:var(--soft);border-radius:18px;overflow:hidden;aspect-ratio:3/4}.ph img{width:100%;height:100%;object-fit:contain;padding:12px}.ph .tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.tools button{background:var(--card);padding:6px 11px;font-size:12px}
+.c>img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--soft);border-radius:18px}
+.board{display:grid;grid-template-columns:3fr 2fr;grid-auto-rows:150px;grid-auto-flow:dense;gap:10px;background:#eee8dc;border-radius:22px;padding:22px;margin-bottom:14px}.board img{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 10px 10px #0002)}.board img:nth-child(-n+2){grid-column:1;grid-row:span 2}
+.score{display:inline-block;background:var(--pink);color:#3b0f1a;border-radius:99px;padding:2px 12px;font-weight:600;font-size:13px}summary{cursor:pointer;font-weight:600;padding:8px 0}
+.chips{display:flex;gap:8px;overflow:auto;padding:4px 0}.chips button{white-space:nowrap}.add{display:inline-block;background:var(--acc);color:var(--on);border-radius:99px;padding:12px 24px;cursor:pointer;font-size:14px;font-weight:600}.add input{position:absolute;opacity:0;width:1px}.add:focus-within{outline:2px solid var(--pink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}.note{background:var(--sage);color:#10251c;border-radius:22px;padding:22px;margin-bottom:16px}.note.pink{background:var(--pink);color:#3b0f1a}.note small{color:inherit}.note img{height:130px;max-width:100%;object-fit:contain}
+.week{display:grid;grid-template-columns:repeat(7,minmax(82px,1fr));gap:10px;overflow:auto}.week button{border-radius:16px;padding:8px;display:grid;justify-items:center;gap:6px}.week img,.week span{width:100%;height:90px;object-fit:contain;display:grid;place-items:center}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:26px;padding:28px;width:min(640px,94vw)}dialog::backdrop{background:#062a1fb0;backdrop-filter:blur(4px)}
+.in>*{animation:rise .4s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:800px){body{padding:0}main{padding:24px 18px 110px}.hero,.wide{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.wide{grid-template-columns:minmax(0,1fr)}
+nav{inset:auto 0 0 0;width:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}nav b,nav .extra{display:none}nav button,nav .more{display:grid;justify-items:center;gap:2px;font-size:11px;padding:7px 8px}nav .extra{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><nav id="nav"></nav><main id="m">Yükleniyor…</main><dialog id="d"></dialog>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CAT={'Üst':['Tişört','Gömlek','Sweatshirt','Kazak','Hırka','Bluz','Atlet','Crop top'],'Alt':['Pantolon','Jean','Kumaş pantolon','Şort','Etek','Tayt'],'Dış':['Mont','Kaban','Ceket','Blazer','Trençkot','Yağmurluk'],'Tek parça':['Elbise','Tulum','Takım'],'Ayakkabı':['Spor ayakkabı','Sneaker','Bot','Çizme','Topuklu','Loafer','Sandalet','Terlik'],'Aksesuar':['Çanta','Kemer','Şapka','Bere','Atkı','Gözlük','Saat','Takı']};
+const STY=['Casual','Streetwear','Sport','Classic','Elegant','Minimal','Vintage','Old money','Smart casual'],USE=['Günlük','Üniversite','İş','Buluşma','Davet','Gezi','Özel gün'],SEA=['Dört mevsim','Yaz','İlkbahar/Sonbahar','Kış'],CUT=['Regular fit','Slim fit','Oversize','Relaxed fit','Straight fit','Wide leg','Skinny','Baggy'];
+const LOOSE=['Oversize','Relaxed fit','Wide leg','Baggy'];
+const COL=['Siyah','Beyaz','Gri','Bej','Kahverengi','Lacivert','Mavi','Yeşil','Sarı','Turuncu','Kırmızı','Pembe','Mor'],FAB=['Bilmiyorum','Pamuk','Denim','Keten','Yün','Triko','Deri','Süet','Kadife','Saten','İpek','Şifon','Polar','Polyester'];
+// Kumaş kuralları: genel stil alışkanlıkları, kesin kural değil.
+function fabric(a){const f=a.map(i=>i.fabric),n=l=>f.filter(x=>l.includes(x)).length,shine=['Saten','İpek'];let p=0,why=[];
+ if(n(shine)>1){p+=5;why.push('iki parlak kumaş')}
+ if(n(['Keten','Şifon'])&&n(['Yün','Kadife','Süet','Polar'])){p+=6;why.push('yazlık ve kışlık kumaş')}
+ if(n([...shine,'Şifon'])&&n(['Polar'])){p+=5;why.push('şık ve sportif kumaş')}
+ return{p,text:p?'Kumaş -'+p+' ('+why.join(', ')+')':''}}
+let items=[],S={fav:[],plan:{},w:{},like:'',nope:'',profile:''},outs=[],page='Ana Sayfa',F={q:'',g:'',s:'',col:''},O={t:'',u:'Günlük',temp:15,rain:false,city:'',info:''},db;
+const req=r=>new Promise((y,n)=>{r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+const st=(n,m='readonly')=>db.transaction(n,m).objectStore(n);
+const save=()=>req(st('meta','readwrite').put(S,'s')).catch(fail);
+const fail=e=>alert('Kaydedilemedi: '+(e?.message||e));
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
+const byId=id=>items.find(i=>i.id===id),group=i=>Object.keys(CAT).find(g=>CAT[g].includes(i.cat));
+function hsl(h){let[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2,H=d?M==r?((g-b)/d+6)%6:M==g?(b-r)/d+2:(r-g)/d+4:0;return[H*60,d?d/(1-Math.abs(2*l-1)):0,l]}
+function cname(h){const[H,s,l]=hsl(h);if(l<.16)return'Siyah';if(l>.86)return'Beyaz';if(s<.14)return'Gri';if(H>15&&H<50)return l<.45?'Kahverengi':l>.65?'Bej':'Turuncu';if(H>195&&H<250&&l<.3)return'Lacivert';return[[15,'Kırmızı'],[70,'Sarı'],[170,'Yeşil'],[255,'Mavi'],[300,'Mor'],[345,'Pembe'],[361,'Kırmızı']].find(x=>H<x[0])[1]}
+function score(a){
+ const main=a.filter(i=>group(i)!='Aksesuar'),hs=main.map(i=>hsl(i.color)).filter(([,s,l])=>s>.2&&l>.18&&l<.85).map(x=>x[0]);
+ let gap=0;hs.forEach(x=>hs.forEach(y=>gap=Math.max(gap,Math.min(Math.abs(x-y),360-Math.abs(x-y)))));
+ let c=hs.length<2?(hs.length?25:23):gap<40?22:gap>150&&hs.length==2?19:9;
+ if(main.filter(i=>i.pattern!='Düz').length>1)c-=8;
+ const want=O.t||STY.reduce((b,s)=>main.filter(i=>i.style==s).length>main.filter(i=>i.style==b).length?s:b,main[0].style);
+ const near={'Casual':['Streetwear','Minimal','Smart casual','Sport'],'Smart casual':['Classic','Minimal','Casual','Old money'],'Classic':['Elegant','Old money','Smart casual'],'Elegant':['Classic','Old money'],'Old money':['Classic','Smart casual','Elegant']};
+ const sty=Math.round(25*main.reduce((n,i)=>n+(i.style==want?1:near[want]?.includes(i.style)?.7:.25),0)/main.length);
+ const top=a.find(i=>group(i)=='Üst'),bot=a.find(i=>group(i)=='Alt');
+ const cut=top&&bot?(LOOSE.includes(top.cut)&&LOOSE.includes(bot.cut)?(want=='Streetwear'?18:12):LOOSE.includes(top.cut)||LOOSE.includes(bot.cut)?20:18):16;
+ const now=O.temp>=22?'Yaz':O.temp<10?'Kış':'İlkbahar/Sonbahar';
+ const sea=Math.round(15*main.filter(i=>i.season=='Dört mevsim'||i.season==now).length/main.length);
+ const use=Math.round(15*main.filter(i=>i.use==O.u).length/main.length*.6+6);
+ const fb=fabric(a);return{want,fab:fb.text,parts:{Renk:c,Stil:sty,Kesim:cut,Mevsim:sea,Amaç:use},total:c+sty+cut+sea+use-fb.p}}
+function make(){
+ const g=k=>items.filter(i=>group(i)==k&&!S.nopes?.includes(cname(i.color))),any=a=>a[Math.random()*a.length|0];
+ const tops=g('Üst'),bots=g('Alt'),ones=g('Tek parça'),shoes=g('Ayakkabı').filter(i=>!(O.rain&&['Sandalet','Terlik'].includes(i.cat))),outer=g('Dış'),acc=g('Aksesuar');
+ if(!shoes.length||!(ones.length||tops.length&&bots.length)){outs=[];return alert('Kombin için uygun ayakkabı ve (üst + alt) veya tek parça kıyafet gerekli.')}
+ if(O.temp<10&&!outer.length){outs=[];return alert('Bu soğukta dış giyim gerekli, gardırobunda yok.')}
+ const seen=new Map(),used=Object.values(S.plan).map(p=>p.ids.join());
+ for(let n=0;n<600;n++){
+  const a=ones.length&&(!tops.length||!bots.length||Math.random()<.25)?[any(ones)]:[any(tops),any(bots)];a.push(any(shoes));
+  if(O.temp<18&&outer.length)a.push(any(outer));if(acc.length&&Math.random()<.7)a.push(any(acc));
+  if(a.some(i=>O.temp>=24&&i.season=='Kış'||O.temp<10&&i.season=='Yaz'))continue;
+  const ids=a.map(i=>i.id),key=ids.join(),r=score(a);
+  let learn=0;ids.forEach(x=>ids.forEach(y=>{if(x<y)learn+=S.w[x+y]||0}));
+  const liked=a.reduce((n,i)=>n+(S.likes?.includes(cname(i.color))?2:0)+(S.styles?.includes(i.style)?2:0)+(S.cuts?.includes(i.cut)?1:0)+Math.max(-3,Math.min(3,((S.fw?.[cname(i.color)]||0)+(S.fw?.[i.style]||0))/6)),0);
+  if(r.total>=60&&r.parts.Renk>=15&&!blocked(ids)&&(!W||W(a)))seen.set(key,{ids,...r,rank:r.total+Math.max(-20,Math.min(10,learn))+liked-(used.includes(key)?15:0)+Math.random()*4})}
+ outs=[];for(const o of [...seen.values()].sort((a,b)=>b.rank-a.rank))if(outs.every(p=>o.ids.filter(i=>p.ids.includes(i)).length<o.ids.length-1)){outs.push(o);if(outs.length==4)break}
+ if(!outs.length)alert('Yeterince uyumlu kombin bulunamadı. Farklı stil veya sıcaklık dene, ya da parça ekle.')}
+const MAX={Renk:25,Stil:25,Kesim:20,Mevsim:15,Amaç:15};
+const card=(o,k,i)=>{const a=o.ids.map(byId).filter(Boolean);return`<article class="c"><div class="board">${a.map(x=>`<img src="${x.img}" alt="${E(x.name)}">`).join('')}</div><h3>${E(o.want)} kombin</h3><span class="score">${o.total}/100 uyum</span>${o.note?`<p><b>${E(o.note)}</b></p>`:''}<p><small>${a.map(x=>E(x.name)).join(', ')}</small></p><div class="row">${k=='o'?`<button onclick="vote(${i},3)">Beğendim</button><button onclick="vote(${i},-6)">Beğenmedim</button>`:''}<button onclick="fav('${k}','${i}')">${S.fav.some(f=>f.ids.join()==o.ids.join())?'Favoriden çıkar':'Favorile'}</button>${k=='p'&&o.worn?'':`<button onclick="swap('${k}','${i}')">Parça değiştir</button>`}</div><details><summary>Neden uyumlu?</summary><small>${Object.entries(o.parts).map(([n,v])=>n+' '+v+'/'+MAX[n]).join(', ')}. Renkler: ${[...new Set(a.map(x=>cname(x.color)))].join(', ')}. ${o.fab||''}</small></details><details><summary>Planla</summary><div class="row"><input placeholder="Etkinlik (isteğe bağlı)" maxlength="60"><input type="date" value="${day()}" aria-label="Tarih"><button class="p" onclick="plan('${k}','${i}',this.previousElementSibling.value,this.previousElementSibling.previousElementSibling.value)">Takvime ekle</button></div></details></article>`};
+const get=(k,i)=>k=='o'?outs[i]:k=='f'?S.fav[i]:S.plan[i];
+function vote(i,v){const a=outs[i].ids;a.forEach(x=>a.forEach(y=>{if(x<y)S.w[x+y]=(S.w[x+y]||0)+v}));S.fw||={};a.map(byId).forEach(x=>[cname(x.color),x.style].forEach(k=>S.fw[k]=(S.fw[k]||0)+v/3));if(v<0)outs.splice(i,1);save();draw()}
+function fav(k,i){const o=get(k,i),j=S.fav.findIndex(f=>f.ids.join()==o.ids.join());j<0?S.fav.push(o):S.fav.splice(j,1);save();draw()}
+function plan(k,i,d,note){if(!d)return;const o=get(k,i);if(Object.entries(S.plan).some(([x,p])=>x!=d&&Math.abs(new Date(x)-new Date(d))<6048e5&&p.ids.join()==o.ids.join())&&!confirm('Bu kombin aynı hafta içinde planlı. Yine de eklensin mi?'))return;S.plan[d]={...o,note:note.trim()||o.note,worn:false};save();alert(d+' için kaydedildi.')}
+async function worn(d){const p=S.plan[d];if(p.worn)return;p.worn=true;for(const x of p.ids.map(byId).filter(Boolean)){x.count=(x.count||0)+1;if(!x.last||d>x.last)x.last=d;await req(st('items','readwrite').put(x)).catch(fail)}save();draw()}
+const opt=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+const itemCard=i=>`<div class="c"><div class="ph"><img src="${i.img}" alt="${E(i.name)}"><div class="tools"><button onclick="star('${i.id}')" aria-label="Favori">${i.fav?'♥':'♡'}</button><button onclick="edit('${i.id}')">Düzenle</button><button onclick="del('${i.id}')">Sil</button></div></div><b>${E(i.name)}</b><br><small>${i.cat}, ${cname(i.color)}${i.brand?', '+E(i.brand):''}${i.last?'<br>Son giyim: '+i.last:''}</small></div>`;
+function list(){const r=items.filter(i=>(i.name+' '+i.brand).toLocaleLowerCase('tr').includes(F.q.toLocaleLowerCase('tr'))&&(!F.g||group(i)==F.g)&&(!F.s||i.season==F.s)&&(!F.col||cname(i.color)==F.col));$('#list').innerHTML=r.map(itemCard).join('')||'<p>Burada parça yok. Fotoğraf ekle veya filtreleri temizle.</p>'}
+const stats=()=>Object.keys(CAT).map(g=>g+': '+items.filter(i=>group(i)==g).length).join(', ');
+const views={
+'Ana Sayfa':home,
+'Gardırobum':()=>`<h1>Dijital dolabın</h1><label class="add">Parça ekle<input type="file" accept="image/*" onchange="upload(this.files[0])"></label><div class="chips">${['',...Object.keys(CAT)].map(g=>`<button class="${F.g==g?'p':''}" onclick="F.g='${g}';draw()">${g||'Tümü'}</button>`).join('')}</div><div class="row"><input placeholder="Ad veya marka ara" value="${E(F.q)}" oninput="F.q=this.value;list()">${[['s',SEA,'Tüm mevsimler'],['col',[...new Set(items.map(i=>cname(i.color)))],'Tüm renkler']].map(([k,a,l])=>`<select aria-label="${l}" onchange="F.${k}=this.value;list()">${opt(a,F[k],l)}</select>`).join('')}</div><div class="grid" id="list"></div>`,
+'Kombin':()=>`<h1>Kombin oluştur</h1><div class="row"><label>Stil<select onchange="O.t=this.value">${opt(STY,O.t,'Fark etmez')}</select></label><label>Amaç<select onchange="O.u=this.value">${opt(USE,O.u)}</select></label><label>Sıcaklık °C<input type="number" value="${O.temp}" onchange="O.temp=+this.value"></label><label>Yağmur<input type="checkbox" ${O.rain?'checked':''} onchange="O.rain=this.checked"></label></div><div class="row"><input placeholder="Şehir" value="${E(O.city)}" onchange="O.city=this.value"><button onclick="weather()">Şehrin havasını al</button><button onclick="locate()">Konumumu kullan</button></div><small>${E(O.info)}</small><div class="row"><label>Tekrarı engelle<select onchange="S.block=+this.value;save()">${[0,7,14,30].map(n=>`<option value="${n}" ${n==(S.block??7)?'selected':''}>${n?n+' gün':'Kapalı'}</option>`).join('')}</select></label><button class="p" onclick="make();draw();enter()">Kombin öner</button></div><div class="grid wide">${outs.map((o,i)=>card(o,'o',i)).join('')}</div>`,
+'Stil Asistanı':assistant,
+'Plan':()=>`<h1>Haftalık plan</h1><div class="grid wide">${[0,1,2,3,4,5,6].map(n=>{const d=day(n),p=S.plan[d];return`<div><h3>${new Date(d+'T12:00').toLocaleDateString('tr',{weekday:'long',day:'numeric',month:'long'})}</h3>${p?card(p,'p',d)+(p.worn?'<p>Giyildi</p>':d<=day()?`<button onclick="worn('${d}')">Bu kombini giydim</button>`:''):'<small>Plan yok</small>'}</div>`}).join('')}</div>${month()}<h2>Geçmiş</h2>${Object.keys(S.plan).filter(d=>d<day()).sort().reverse().map(d=>`<p>${d}: ${S.plan[d].ids.map(x=>E(byId(x)?.name||'silinmiş parça')).join(', ')}</p>`).join('')||'<p>Henüz yok.</p>'}`,
+'Favoriler':()=>`<h1>Favori kombinler</h1><div class="grid wide">${S.fav.map((o,i)=>card(o,'f',i)).join('')||'<p>Bir kombini favorilediğinde burada görünür.</p>'}</div><h2>Favori parçalar</h2><div class="grid">${items.filter(i=>i.fav).map(itemCard).join('')}</div>`,
+'Profil ve alışveriş':()=>{const box=(k,l,a)=>`<fieldset class="c"><legend>${l}</legend><div class="row">${a.map(x=>`<label><span><input type="checkbox" ${S[k]?.includes(x)?'checked':''} onchange="pick('${k}','${x}',this.checked)"> ${x}</span></label>`).join('')}</div></fieldset>`;return`<h1>Stil profilim</h1>${box('likes','Sevdiğim renkler',COL)}${box('nopes','Kombinlerde istemediğim renkler',COL)}${box('styles','Tercih ettiğim stiller',STY)}${box('cuts','Tercih ettiğim kesimler',CUT)}<div class="row">${[['height','Boy'],['size','Beden'],['profile','Stil notlarım']].map(([k,l])=>`<label>${l}<input value="${E(S[k])}" onchange="S.${k}=this.value.trim();save()"></label>`).join('')}</div><h2>Eksik parça önerileri</h2><ul>${['Üst','Alt','Ayakkabı','Dış'].filter(g=>items.filter(i=>group(i)==g).length<2).map(g=>`<li>${g} giyimde 2’den az parçan var.</li>`).join('')}${items.some(i=>['Siyah','Beyaz','Gri','Bej','Lacivert'].includes(cname(i.color))&&group(i)=='Alt')?'':'<li>Nötr renkli bir alt parça kombin sayısını artırır.</li>'}</ul>`},
+'Alışveriş Listesi':shop,
+'İstatistikler':()=>{const worn=items.filter(i=>i.count).sort((a,b)=>b.count-a.count),idle=items.filter(i=>!i.count);return`<h1>İstatistikler</h1><p>${items.length} parça, ${Object.values(S.plan).filter(p=>p.worn).length} giyilen kombin, ${S.fav.length} favori.</p>${bars('Kategoriler',items.map(group))}${bars('Renkler',items.map(i=>cname(i.color)))}${bars('Stiller',items.map(i=>i.style))}<h2>En çok giyilenler</h2><p>${worn.slice(0,5).map(i=>E(i.name)+' ('+i.count+')').join(', ')||'Takvimde “giydim” işaretledikçe dolar.'}</p><h2>Hiç giyilmemiş</h2><div class="grid">${idle.slice(0,8).map(itemCard).join('')}</div>`},
+'Ayarlar':()=>`<h1>Ayarlar</h1><div class="row"><button onclick="theme()">Açık / koyu tema</button><button onclick="backup()">Yedeği indir (JSON)</button><label>Yedek yükle<input type="file" accept=".json" onchange="restore(this.files[0])"></label></div><p>Veriler yalnızca bu tarayıcıda saklanır. Düzenli yedek al.</p>`};
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const NAV={'Ana Sayfa':['Ana sayfa','M4 11l8-7 8 7v9H4z'],'Gardırobum':['Dolap','M12 7a2 2 0 1 1 2-2M12 7v2L3 17h18l-9-8'],'Kombin':['Kombin','M4 4h7v16H4zM13 4h7v7h-7zM13 13h7v7h-7z'],'Plan':['Plan','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],'Stil Asistanı':['Asistan','M4 5h16v11H9l-5 4z'],'Favoriler':['Favoriler','M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'],'Profil ve alışveriş':['Profil','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-8 15-8 16 0'],'Alışveriş Listesi':['Alışveriş','M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0'],'İstatistikler':['İstatistik','M5 20v-8M12 20V4M19 20v-12'],'Ayarlar':['Ayarlar','M4 7h16M4 17h16M9 4v6M15 14v6']};
+const MAIN=['Ana Sayfa','Gardırobum','Kombin','Plan'];
+function more(){$('#d').innerHTML=`<h2 style="margin:0">Menü</h2><div class="row">${Object.keys(NAV).filter(v=>!MAIN.includes(v)).map(v=>`<button onclick="$('#d').close();go('${v}')">${v}</button>`).join('')}<button onclick="$('#d').close()">Kapat</button></div>`;$('#d').showModal()}
+function draw(){$('#nav').innerHTML='<b>Dolabım</b>'+Object.entries(NAV).map(([v,[l,d]])=>`<button class="${v==page?'p':''} ${MAIN.includes(v)?'':'extra'}" onclick="go('${v}')">${svg(d)}<span>${l}</span></button>`).join('')+`<button class="more" onclick="more()">${svg('M5 12h.01M12 12h.01M19 12h.01')}<span>Daha</span></button>`;$('#m').innerHTML=views[page]();if(page=='Gardırobum')list()}
+function home(){const p=S.plan[day()],idle=items.filter(i=>!i.count&&group(i)!='Aksesuar')[0],pics=items.slice(-3);
+ return`<h1>Bugün kendin gibi giyin</h1><div class="hero"><section><h2 style="margin-top:0">Bugünün kombini</h2>${p?card(p,'p',day()):`${pics.length?`<div class="board">${pics.map(x=>`<img src="${x.img}" alt="${E(x.name)}">`).join('')}</div><p><small>Dolabına son eklenenler. Bugün için henüz plan yok.</small></p>`:'<p>Dolabın boş. İlk parçanın fotoğrafını ekle.</p>'}<button class="p" onclick="go('${items.length?'Kombin':'Gardırobum'}')">${items.length?'Bugünü planla':'Parça ekle'}</button>`}</section>
+ <aside><div class="note"><h3>Günlük hava durumu</h3><p>${O.info?E(O.info):'Kombinin havaya uysun.'}</p><button onclick="locate()">Konumumu kullan</button></div>
+ <div class="note pink"><h3>Sana özel stil önerisi</h3>${idle?`<img src="${idle.img}" alt=""><p>${E(idle.name)} henüz “giydim” olarak işaretlenmedi. Bu hafta ona bir şans ver.</p>`:'<p>Nötr bir alt parça ile tek bir canlı rengi eşleştirmeyi dene.</p>'}<small>Dolabındaki kayıtlara göre</small></div>
+ <button class="p" onclick="go('Gardırobum')">Gardırobuma git</button></aside></div>
+ <h2>Haftalık kombin planı</h2><div class="week">${[0,1,2,3,4,5,6].map(n=>{const d=day(n),q=S.plan[d],x=q&&q.ids.map(byId).find(Boolean);return`<button onclick="sel='${d}';M=0;go('Plan')"><small>${new Date(d+'T12:00').toLocaleDateString('tr',{weekday:'short',day:'numeric'})}</small>${x?`<img src="${x.img}" alt="${E(x.name)}">`:'<span>+</span>'}</button>`}).join('')}</div>`}
+function pick(k,x,on){S[k]=(S[k]||[]).filter(v=>v!=x);if(on)S[k].push(x);save()}
+let M=0,sel='';
+function month(){const n=new Date(),f=new Date(n.getFullYear(),n.getMonth()+M,1),len=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+ const cells=Array((f.getDay()+6)%7).fill('<span></span>');
+ for(let i=1;i<=len;i++){const d=new Date(f.getFullYear(),f.getMonth(),i).toLocaleDateString('sv'),q=S.plan[d];cells.push(`<button class="${d==sel?'p':''}" style="padding:6px 0;${d==day()?'border:2px solid var(--acc)':''}" onclick="sel='${d}';draw()">${i}<br>${q?(q.worn?'✓':'●'):'&nbsp;'}</button>`)}
+ const q=S.plan[sel];return`<h2>${f.toLocaleDateString('tr',{month:'long',year:'numeric'})}</h2><div class="row"><button onclick="M--;draw()">Önceki ay</button><button onclick="M++;draw()">Sonraki ay</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>`<small>${x}</small>`).join('')}${cells.join('')}</div><small>● planlandı, ✓ giyildi</small>${sel?`<h3>${sel}</h3>${q?`<div class="grid wide">${card(q,'p',sel)}</div><div class="row">${!q.worn&&sel<=day()?`<button onclick="worn('${sel}')">Bu kombini giydim</button>`:''}<button onclick="delete S.plan[sel];save();draw()">Planı kaldır</button></div>`:'<p>Bu gün için plan yok.</p>'}`:''}`}
+function bars(title,arr){const c={};arr.forEach(x=>c[x]=(c[x]||0)+1);const e=Object.entries(c).sort((a,b)=>b[1]-a[1]),max=e[0]?.[1];return`<h2>${title}</h2>${e.map(([k,v])=>`<div style="display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;margin:4px 0"><small>${E(k)}</small><div style="height:14px;border-radius:7px;background:var(--acc);width:${v/max*100}%"></div><span>${v}</span></div>`).join('')||'<p>Henüz veri yok.</p>'}`}
+function locate(){if(!navigator.geolocation){O.info='Bu tarayıcı konum vermiyor. Şehir yaz.';return draw()}navigator.geolocation.getCurrentPosition(p=>weather({latitude:p.coords.latitude,longitude:p.coords.longitude,name:'Konumun'}),()=>{O.info='Konum izni alınamadı. Şehir yaz veya sıcaklığı elle gir.';draw()},{timeout:10000})}
+const HEX=['#111111','#f5f5f5','#808080','#d2b48c','#6b4423','#1f2a55','#3b6fd4','#3c8c4a','#e8d62a','#e8862a','#c62828','#e57ba8','#7b3fa0'];
+// Kural tabanlı: aday parçayla oluşabilecek uyumlu (60+ puan) temel kombinleri sayar.
+function gain(w){const n={id:'aday',cat:w.cat,color:HEX[COL.indexOf(w.color)],style:w.style,pattern:'Düz',cut:'Regular fit',season:'Dört mevsim',use:'Günlük'},g=group(n),G=k=>g==k?[n]:items.filter(i=>group(i)==k);
+ if(!['Üst','Alt','Ayakkabı','Tek parça'].includes(g))return null;
+ const old={...O};Object.assign(O,{t:'',u:'Günlük',temp:18});const bodies=[...G('Tek parça').map(x=>[x]),...G('Üst').flatMap(t=>G('Alt').map(b=>[t,b]))];let c=0;
+ for(const b of bodies)for(const sh of G('Ayakkabı')){const a=[...b,sh];if(a.includes(n)){const r=score(a);if(r.total>=60&&r.parts.Renk>=15)c++}}
+ Object.assign(O,old);return c}
+function addWish(e){e.preventDefault();const w=Object.fromEntries(new FormData(e.target));w.price=+w.price;w.pri=+w.pri;(S.shop||=[]).push(w);save();draw()}
+function shop(){let sum=0;const budget=+S.budget||0,l=(S.shop||[]).map((w,i)=>({...w,i,g:gain(w)})).sort((a,b)=>a.pri-b.pri||(b.g||0)-(a.g||0));
+ const sel=(n,a)=>`<select name="${n}" required>${opt(a)}</select>`;
+ return`<h1>Alışveriş listem</h1><label>Bütçem (TL)<input type="number" min="0" value="${budget||''}" onchange="S.budget=+this.value;save();draw()"></label>
+ <form class="row" onsubmit="addWish(event)"><input name="name" placeholder="Parça adı" required>${sel('cat',Object.values(CAT).flat())}${sel('color',COL)}${sel('style',STY)}<input name="price" type="number" min="0" placeholder="Fiyat (TL)" required><label>Öncelik (1 en yüksek)${sel('pri',[1,2,3])}</label><button class="p">Listeye ekle</button></form>
+ <p>Liste toplamı: ${l.reduce((n,w)=>n+Number(w.price),0)} TL</p><div class="grid wide">${l.map(w=>{const fit=budget&&sum+Number(w.price)<=budget;if(fit)sum+=Number(w.price);return`<div class="c"><h3>${E(w.name)}</h3><p>${E(w.cat)}, ${E(w.color)}, ${E(w.style)}<br>${Number(w.price)} TL, öncelik ${Number(w.pri)}</p><p><b>${w.g==null?'Bu kategori için kombin sayısı hesaplanmıyor.':w.g+' yeni uyumlu kombin'}</b><br><small>${budget?(fit?'Bütçeye sığıyor':'Kalan bütçeyi aşıyor'):'Bütçe girilmedi'}</small></p><button onclick="S.shop.splice(${w.i},1);save();draw()">Listeden çıkar</button></div>`}).join('')||'<p>Almayı düşündüğün bir parçayı ekle, gardırobunla uyumunu gör.</p>'}</div>`}
+function enter(){const m=$('#m');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}
+// Aksesuar dışındaki parçalar aynıysa kombin aynı sayılır.
+const core=ids=>ids.filter(x=>byId(x)&&group(byId(x))!='Aksesuar').sort().join();
+const blocked=(ids,skip)=>{const n=S.block??7;return n>0&&Object.entries(S.plan).some(([d,p])=>d!=skip&&Math.abs(new Date(d)-new Date(day()))<=n*864e5&&core(p.ids)==core(ids))};
+function swap(k,i){const o=get(k,i);$('#d').innerHTML=`<h2>Parça değiştir</h2><p>Hangi parça değişsin?</p><div class="row">${o.ids.map(byId).filter(Boolean).map(x=>`<button onclick="alts('${k}','${i}','${x.id}')">${E(x.name)}</button>`).join('')}</div><div id="alts" class="grid"></div><div class="row"><button onclick="$('#d').close()">Kapat</button></div>`;$('#d').showModal()}
+function alts(k,i,old){const o=get(k,i),x=byId(old),acc=group(x)=='Aksesuar';
+ const l=items.filter(c=>group(c)==group(x)&&!o.ids.includes(c.id)&&(!acc||c.cat==x.cat)&&!S.nopes?.includes(cname(c.color))&&!(O.rain&&['Sandalet','Terlik'].includes(c.cat))&&!(O.temp>=24&&c.season=='Kış'||O.temp<10&&c.season=='Yaz'))
+  .map(c=>{const ids=o.ids.map(v=>v==old?c.id:v);return{c,ids,r:score(ids.map(byId).filter(Boolean))}}).filter(a=>a.r.parts.Renk>=15&&!blocked(a.ids,k=='p'?i:null)).sort((a,b)=>b.r.total-a.r.total).slice(0,3);
+ $('#alts').innerHTML=l.map(a=>`<div class="c"><img src="${a.c.img}" alt=""><b>${E(a.c.name)}</b><br><small>Yeni puan: ${a.r.total}/100</small><button onclick="use('${k}','${i}','${a.ids.join()}')">Bunu kullan</button></div>`).join('')||'<p>Uygun alternatif yok.</p>'}
+function use(k,i,str){const o=get(k,i),ids=str.split(','),n={...o,...score(ids.map(byId).filter(Boolean)),ids};if(k=='o')outs[i]=n;else if(k=='f')S.fav[i]=n;else S.plan[i]=n;save();$('#d').close();draw()}
+// Stil asistanı: dil modeli değil, anahtar kelimeleri yorumlayan kural tabanlı sohbet.
+let chat=[['a','Nereye gidiyorsun, nasıl görünmek istiyorsun? Örnek: “Yarın okula rahat bir şey, siyah olmasın, hava soğuk.”']],want={yes:[],no:[],cats:[],nocats:[]},W=null;
+const has=(t,re)=>new RegExp('(^|\\s)('+re+')').test(t);
+function parse(msg){const got=[];for(let t of msg.toLocaleLowerCase('tr').split(/[,.;!?]| ama | fakat /)){
+ const neg=/olmasın|istemiyorum|olmadan|giymek istemem|hariç/.test(t),put=(y,n,v)=>{const a=neg?want[n]:want[y],b=neg?want[y]:want[n];if(!a.includes(v))a.push(v);if(b.includes(v))b.splice(b.indexOf(v),1);got.push(v+(neg?' olmasın':''))};
+ const words={'Jean':'jean|kot','Etek':'etek|eteğ','Spor ayakkabı':'spor ayakkabı','Topuklu':'topuklu','Kazak':'kazak|kazağ'};
+ for(const c of Object.values(CAT).flat()){if(['Takı','Takım','Saat','Takım'].includes(c))continue;const re=words[c]||c.toLocaleLowerCase('tr');if(has(t,re)){put('cats','nocats',c);t=t.replace(new RegExp(re),' ')}}
+ for(const c of COL)if(has(t,c.toLocaleLowerCase('tr')))put('yes','no',c);
+ if(neg)continue;
+ for(const[re,v]of[['smart casual','Smart casual'],['old money','Old money'],['streetwear|sokak','Streetwear'],['spor','Sport'],['klasik','Classic'],['şık','Elegant'],['sade|minimal','Minimal'],['vintage|retro','Vintage'],['rahat|casual|salaş','Casual']])if(has(t,re)){O.t=v;got.push(v);break}
+ for(const[re,v]of[['üniversite|okul|ders|kampüs','Üniversite'],['işe |işte|iş için|ofis|toplantı|mülakat','İş'],['buluşma|randevu','Buluşma'],['davet|düğün|nişan|parti','Davet'],['gezi|seyahat|tatil','Gezi'],['özel gün|doğum gün','Özel gün'],['günlük','Günlük']])if(has(t,re)){O.u=v;got.push(v);break}
+ if(has(t,'soğuk|kışlık')){O.temp=5;got.push('soğuk hava')}else if(has(t,'sıcak|yazlık')){O.temp=27;got.push('sıcak hava')}else if(has(t,'serin|ılık')){O.temp=15;got.push('ılık hava')}
+ if(has(t,'yağmur')){O.rain=true;got.push('yağmur')}}
+ return got}
+function ask(e){e.preventDefault();const msg=e.target.q.value.trim();if(!msg)return;chat.push(['u',msg]);
+ const low=msg.toLocaleLowerCase('tr'),reset=/sıfırla|baştan/.test(low),again=/başka|farklı|değiştir|beğenmedim/.test(low);
+ if(reset){want={yes:[],no:[],cats:[],nocats:[]};Object.assign(O,{t:'',u:'Günlük',temp:15,rain:false});outs=[];chat.push(['a','Sıfırladım. Nasıl bir kombin istiyorsun?'])}
+ else{const got=parse(msg);if(!got.length&&!again)chat.push(['a','Bunu anlayamadım. Stil, gideceğin yer, renk, parça veya hava durumu yazabilirsin.']);
+ else{const prev=outs.map(o=>o.ids.join()),al=window.alert;let err='';
+  W=a=>!a.some(i=>want.no.includes(cname(i.color))||want.nocats.includes(i.cat))&&want.yes.every(c=>a.some(i=>cname(i.color)==c))&&want.cats.every(c=>a.some(i=>i.cat==c))&&!(again&&prev.includes(a.map(i=>i.id).join()));
+  window.alert=m=>err=m;make();window.alert=al;W=null;
+  chat.push(['a',(got.length?'Anladığım: '+got.join(', ')+'. ':'')+(outs.length?outs.length+' öneri hazırladım. Değiştirmek istediğini yazabilirsin.':err+' İstersen “sıfırla” yaz.')])}}
+ draw();$('[name=q]').focus()}
+function assistant(){return`<h1>Stil asistanı</h1><div role="log">${chat.slice(-8).map(([w,t])=>`<p class="c" style="max-width:85%;border-radius:16px;${w=='u'?'margin-left:auto;background:var(--acc);color:var(--bg)':''}">${E(t)}</p>`).join('')}</div><form class="row" onsubmit="ask(event)"><input name="q" style="flex:1" placeholder="Nasıl bir kombin istiyorsun?" autocomplete="off" aria-label="Mesajın"><button class="p">Gönder</button></form><div class="grid wide">${outs.map((o,i)=>card(o,'o',i)).join('')}</div>`}
+function go(p){page=p;draw();enter();scrollTo(0,0)}
+async function upload(f){if(!f)return;queue=[];try{const b=await createImageBitmap(f),k=Math.min(1,700/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;const x=c.getContext('2d');x.drawImage(b,0,0,c.width,c.height);
+ form({id:crypto.randomUUID(),img:c.toDataURL('image/webp',.85),color:dominant(c),added:day()},true)}catch{alert('Bu görsel okunamadı. JPG, PNG veya WebP dene.')}}
+function dominant(c,e=.25){const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(w*e,h*e,w*(1-2*e),h*(1-2*e)).data,m={};for(let i=0;i<d.length;i+=16){if(d[i+3]<128)continue;const k=(d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5),v=m[k]||=[0,0,0,0];v[0]++;for(let j=0;j<3;j++)v[j+1]+=d[i+j]}const v=Object.values(m).sort((a,b)=>b[0]-a[0])[0]||[1,128,128,128];return'#'+v.slice(1).map(n=>Math.round(n/v[0]).toString(16).padStart(2,'0')).join('')}
+// Kural tabanlı: kenardan başlayıp köşe rengine benzeyen pikselleri siler. Sade fonda iyi çalışır.
+function cut(){const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),w=c.width=im.width,h=c.height=im.height,x=c.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,w,h),d=D.data,bg=[d[0],d[1],d[2]],q=[],seen=new Uint8Array(w*h);for(let i=0;i<w;i++)q.push(i,w*(h-1)+i);for(let i=0;i<h;i++)q.push(i*w,i*w+w-1);while(q.length){const p=q.pop();if(seen[p])continue;seen[p]=1;const o=p*4;if(Math.hypot(d[o]-bg[0],d[o+1]-bg[1],d[o+2]-bg[2])>38)continue;d[o+3]=0;if(p%w)q.push(p-1);if(p%w<w-1)q.push(p+1);if(p>=w)q.push(p-w);if(p<w*(h-1))q.push(p+w)}x.putImageData(D,0,0);cur.img=$('#pv').src=c.toDataURL('image/webp',.85);second()};im.src=cur.img}
+// Gerçek yapay zekâ: CLIP, tarayıcıda çalışır. Kütüphane ve model ilk kullanımda internetten iner; fotoğraf gönderilmez.
+let model,dirty=new Set();
+const EN=['t-shirt','button-up shirt','sweatshirt','knit sweater','cardigan','blouse','tank top','crop top','trousers','denim jeans','tailored dress trousers','shorts','skirt','leggings','puffer jacket','wool overcoat','jacket','blazer','trench coat','raincoat','dress','jumpsuit','matching suit set','athletic running shoe','casual sneaker','ankle boot','knee-high boot','high heel shoe','loafer','sandal','slipper','handbag','belt','cap or hat','beanie','scarf','pair of glasses','wristwatch','piece of jewelry'];
+function loadModel(){return model||=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1').then(t=>t.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{dtype:'q8',progress_callback:p=>{if(p.status=='progress'&&$('#ai'))$('#ai').textContent='Model indiriliyor: %'+Math.round(p.progress)}})).catch(e=>{model=null;throw e})}
+async function recognize(){const id=cur.id,say=t=>{if(cur.id==id&&$('#ai'))$('#ai').textContent=t};
+ try{say('Model hazırlanıyor…');const m=await loadModel();say('Fotoğraf inceleniyor…');const out=[];
+  for(const[name,label,tr,en,min]of[['cat','Tür',Object.values(CAT).flat(),EN,.35],['pattern','Desen',['Düz','Çizgili','Kareli','Baskılı','Çiçekli'],['solid plain','striped','plaid checked','graphic printed','floral'],.5],['style','Stil',STY,['casual','streetwear','sportswear','classic','elegant','minimalist','vintage','old money preppy','smart casual'],.35]]){
+   const r=await m(cur.img,en,{hypothesis_template:name=='cat'?'a photo of a {}':name=='style'?'a photo of {} clothing':'a photo of clothing with a {} design'});
+   if(cur.id!=id||!$('#d').open)return;
+   const best=r.slice(0,3).map(x=>[tr[en.indexOf(x.label)],x.score]),sure=best[0][1]>=min,el=$('#d').querySelector(`[name=${name}]`);
+   if(sure&&!dirty.has(name)&&(cur.isNew||!el.value)){el.value=best[0][0];if(name=='cat'){const n=$('#d').querySelector('[name=name]');if(!n.value&&!dirty.has('name'))n.value=cname(cur.color)+' '+best[0][0].toLocaleLowerCase('tr')}}
+   out.push(label+': '+(sure?'':'emin değilim, olasılar ')+best.slice(0,sure?1:3).map(x=>x[0]+' %'+Math.round(x[1]*100)).join(', '))}
+  say(out.join(' | ')+'. Tahminleri kontrol et.');await guess(m,id)}
+ catch(e){say('Yapay zekâ çalıştırılamadı ('+e.message+'). İnternetini kontrol et veya bilgileri elle seç.')}}
+// Kıyafet bölütleme (SegFormer b0 clothes, ticari olmayan kullanım). Her parçayı arka plandan ayırır.
+let segm,queue=[],pieces=[];
+const PART={'Üst giyim':['Upper-clothes'],'Pantolon':['Pants'],'Etek':['Skirt','Etek'],'Elbise':['Dress','Elbise'],'Ayakkabı':['Left-shoe,Right-shoe'],'Çanta':['Bag','Çanta'],'Şapka':['Hat','Şapka'],'Gözlük':['Sunglasses','Gözlük'],'Kemer':['Belt','Kemer'],'Atkı':['Scarf','Atkı']};
+// Maskedeki birbirine değmeyen bölgeleri ayrı parçalar olarak döndürür.
+function regions(M,w,h){const seen=new Uint8Array(w*h),out=[];for(let s=0;s<w*h;s++){if(!M[s]||seen[s])continue;const r=[s];seen[s]=1;for(let j=0;j<r.length;j++){const p=r[j];for(const q of [p%w?p-1:-1,p%w<w-1?p+1:-1,p-w,p+w])if(q>=0&&q<w*h&&M[q]&&!seen[q]){seen[q]=1;r.push(q)}}out.push(r)}return out}
+async function split(){const id=cur.id,say=t=>{if(cur.id==id&&$('#seg'))$('#seg').innerHTML=t};
+ try{say('Model hazırlanıyor (ilk seferde indirilir)…');segm||=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1').then(t=>t.pipeline('image-segmentation','Xenova/segformer_b0_clothes')).catch(e=>{segm=null;throw e});
+  const run=await segm;say('Parçalar ayrılıyor…');const out=await run(cur.img),im=new Image();im.src=cur.img;await im.decode();if(cur.id!=id||!$('#d').open)return;
+  const w=im.width,h=im.height;pieces=[];
+  for(const[tr,[labels,cat]]of Object.entries(PART)){const ms=out.filter(o=>labels.split(',').includes(o.label));if(!ms.length)continue;
+   const M=new Uint8Array(w*h);for(let i=0;i<w*h;i++)M[i]=ms.some(m=>m.mask.data[i]>127)?1:0;
+   const comps=tr=='Ayakkabı'?[[...M.keys()].filter(i=>M[i])]:regions(M,w,h),big=Math.max(0,...comps.map(r=>r.length));
+   comps.filter(r=>r.length>=w*h*.005&&r.length>=big*.2).forEach((r,no,all)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,w,h),keep=new Uint8Array(w*h);let x0=w,y0=h,x1=0,y1=0;
+    for(const i of r){keep[i]=1;const a=i%w,b=i/w|0;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}for(let i=0;i<w*h;i++)if(!keep[i])D.data[i*4+3]=0;x.putImageData(D,0,0);
+    const k=document.createElement('canvas');k.width=x1-x0+1;k.height=y1-y0+1;k.getContext('2d').drawImage(c,x0,y0,k.width,k.height,0,0,k.width,k.height);
+    pieces.push({tr:all.length>1?tr+' '+(no+1):tr,cat,img:k.toDataURL('image/webp',.9),color:dominant(k,0)})})}
+  say(pieces.length?pieces.map((q,i)=>`<label><input type="checkbox" value="${i}" checked>${q.tr}<img src="${q.img}" height="90" alt=""></label>`).join('')+'<button type="button" onclick="usePieces()">Seçilen parçaları ekle</button>':'Parça bulunamadı. “Basit silme” düğmesini deneyebilirsin.')}
+ catch(e){say('Model çalıştırılamadı: '+E(e.message))}}
+function usePieces(){const sel=[...document.querySelectorAll('#seg input:checked')].map(x=>pieces[x.value]);if(!sel.length)return;
+ const base={...cur,...Object.fromEntries(new FormData($('#d form')))},isNew=cur.isNew;
+ const [a,...rest]=sel.map(({img,color,cat})=>({img,color,cat}));
+ queue=rest.map(q=>({...q,id:crypto.randomUUID(),added:day()}));
+ $('#d').close();form({...base,img:a.img,color:a.color,cat:a.cat||base.cat},isNew)}
+// İkincil renk: piksel sayımı (kural tabanlı). Arka plan silinmemişse yalnızca not olarak gösterilir.
+async function second(){const id=cur.id,im=new Image();im.src=cur.img;await im.decode();if(cur.id!=id||!$('#d').open)return;
+ const c=document.createElement('canvas');c.width=c.height=100;const x=c.getContext('2d');x.drawImage(im,0,0,100,100);const d=x.getImageData(0,0,100,100).data,m={};let n=0,clear=0;
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<128){clear++;continue}n++;const k=cname('#'+[0,1,2].map(j=>d[i+j].toString(16).padStart(2,'0')).join(''));m[k]=(m[k]||0)+1}
+ const best=Object.entries(m).filter(([k,v])=>k!=cname(cur.color)&&v>n*.15).sort((a,b)=>b[1]-a[1])[0]?.[0],el=$('#d [name=color2]');if(!best)return;
+ if(clear>500){if(!el.value&&!dirty.has('color2'))el.value=best}else $('#c2').textContent='Olası ikincil renk: '+best+' (arka plandan gelebilir).'}
+function accept(n,v){$(`#d [name=${n}]`).value=v;dirty.add(n)}
+async function guess(m,id){const g=group({cat:$('#d [name=cat]').value});if(!g||g=='Ayakkabı'||g=='Aksesuar')return;let html='';
+ for(const[n,label,tr,en,tpl]of[['cut','Kesim',g=='Alt'?CUT:CUT.slice(0,4),['regular fit','slim fit','oversized','loose relaxed fit','straight leg','wide leg','skinny','baggy'],'a photo of {} clothing'],['fabric','Kumaş',FAB.slice(1),['cotton','denim','linen','wool','knitted','leather','suede','corduroy or velvet','satin','silk','chiffon','fleece','polyester'],'a photo of clothing made of {}']]){
+  const l=en.slice(0,tr.length),r=await m(cur.img,l,{hypothesis_template:tpl});if(cur.id!=id||!$('#d').open)return;
+  html+=`<div class="row"><small>${label} tahmini (zayıf):</small>${r.slice(0,2).map(x=>{const v=tr[l.indexOf(x.label)];return`<button type="button" onclick="accept('${n}','${v}')">${v} %${Math.round(x.score*100)}</button>`}).join('')}</div>`}
+ $('#sug').innerHTML=html}
+let cur;
+function form(i,isNew){cur={...i,isNew};dirty=new Set();const t=(n,l,req='')=>`<label>${l}<input name="${n}" value="${E(i[n])}" ${req}></label>`,s=(n,l,a)=>`<label>${l}<select name="${n}" required>${opt(a,i[n],n=='cat'?'Seç':'')}</select></label>`;
+$('#d').innerHTML=`<form onsubmit="keep(event)" oninput="dirty.add(event.target.name)"><h2>${isNew?'Yeni parça':'Parçayı düzenle'}</h2><img id="pv" src="${i.img}" height="160" alt=""><div class="row"><button type="button" onclick="split()">Parçaları ayır (yapay zekâ)</button><button type="button" onclick="cut()">Basit silme</button><small>Renk fotoğraftan tahmin edildi, kontrol et. Diğer bilgileri kontrol et.</small></div><small id="c2"></small><div class="row" id="seg"></div><div id="sug"></div><div class="row"><button type="button" onclick="recognize()">Yapay zekâ ile tanı</button><small id="ai">İlk kullanımda model indirilir (internet gerekir).</small></div><div class="grid">${t('name','Ad','required')}${s('cat','Tür',Object.values(CAT).flat())}<label>Ana renk<input type="color" name="color" value="${i.color}"></label>${t('color2','İkincil renk')}${s('pattern','Desen',['Düz','Çizgili','Kareli','Baskılı','Çiçekli'])}${s('cut','Kesim',CUT)}${s('style','Stil',STY)}${s('season','Mevsim',SEA)}${s('use','Amaç',USE)}${t('brand','Marka')}${t('model','Model')}${t('size','Beden')}<label>Kumaş<select name="fabric">${opt([...new Set([...FAB,i.fabric||'Bilmiyorum'])].map(E),E(i.fabric||'Bilmiyorum'))}</select></label>${t('note','Not')}</div><div class="row"><button class="p">Kaydet</button><button type="button" onclick="queue=[];$('#d').close()">Vazgeç</button></div></form>`;$('#d').showModal();second();if(isNew&&model)recognize()}
+async function keep(e){e.preventDefault();const i={brand:'',...cur,...Object.fromEntries(new FormData(e.target))};delete i.isNew;try{await req(st('items','readwrite').put(i))}catch(x){return fail(x)}const j=items.findIndex(a=>a.id==i.id);j<0?items.push(i):items[j]=i;$('#d').close();draw();if(queue.length)form(queue.shift(),true)}
+const edit=id=>form(byId(id));
+async function star(id){const i=byId(id);i.fav=!i.fav;await req(st('items','readwrite').put(i)).catch(fail);draw()}
+async function del(id){if(!confirm('Bu parça ve onu içeren kombinler silinsin mi?'))return;await req(st('items','readwrite').delete(id));items=items.filter(i=>i.id!=id);const ok=o=>!o.ids.includes(id);S.fav=S.fav.filter(ok);outs=outs.filter(ok);for(const d in S.plan)if(d>=day()&&!ok(S.plan[d]))delete S.plan[d];save();draw()}
+async function weather(pos){try{if(!pos&&!O.city)throw Error('Şehir yaz.');const J=async u=>{const r=await fetch(u);if(!r.ok)throw Error('Servis yanıt vermedi.');return r.json()};const g=pos||(await J('https://geocoding-api.open-meteo.com/v1/search?count=1&language=tr&name='+encodeURIComponent(O.city))).results?.[0];if(!g)throw Error('Şehir bulunamadı.');const w=await J(`https://api.open-meteo.com/v1/forecast?latitude=${g.latitude}&longitude=${g.longitude}&current=temperature_2m,apparent_temperature,wind_speed_10m&daily=precipitation_probability_max&timezone=auto`);const c=w.current,p=w.daily.precipitation_probability_max[0];O.temp=Math.round(c.apparent_temperature);O.rain=p>=50;O.info=`${g.name}: ${c.temperature_2m}°C, hissedilen ${c.apparent_temperature}°C, rüzgâr ${c.wind_speed_10m} km/sa, yağış ihtimali %${p}. Kaynak: Open-Meteo`}catch(e){O.info=e.message+' Sıcaklığı elle girebilirsin.'}draw()}
+function theme(){const t=document.documentElement.dataset.t=='dark'?'':'dark';document.documentElement.dataset.t=t;try{localStorage.t=t}catch{}}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({items,S})],{type:'application/json'}));a.download='dolabim-yedek.json';a.click()}
+async function restore(f){try{const j=JSON.parse(await f.text());if(!Array.isArray(j.items)||!j.S||!j.items.every(i=>/^[\w-]+$/.test(i.id)&&/^data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+$/.test(i.img)&&/^#[0-9a-f]{6}$/i.test(i.color)&&Object.values(CAT).flat().includes(i.cat)))throw 0;if(!confirm('Mevcut veriler yedekle değiştirilsin mi? Yalnızca güvendiğin bir yedeği yükle.'))return;const t=db.transaction(['items','meta'],'readwrite');t.objectStore('items').clear();j.items.forEach(i=>t.objectStore('items').put(i));t.objectStore('meta').put(j.S,'s');t.oncomplete=()=>location.reload();t.onerror=()=>fail(t.error)}catch{alert('Bu dosya geçerli bir Dolabım AI yedeği değil.')}}
+(async()=>{try{document.documentElement.dataset.t=localStorage.t||''}catch{}try{const r=indexedDB.open('dolabim',1);r.onupgradeneeded=()=>{r.result.createObjectStore('items',{keyPath:'id'});r.result.createObjectStore('meta')};db=await req(r);items=await req(st('items').getAll());items.sort((a,b)=>a.added.localeCompare(b.added));S=await req(st('meta').get('s'))||S;draw()}catch(e){$('#m').textContent='Tarayıcı depolaması açılamadı. Dosyayı indirip Chrome, Edge veya Firefox’ta (gizli pencere dışında) aç.'}})();
+</script></body></html>
